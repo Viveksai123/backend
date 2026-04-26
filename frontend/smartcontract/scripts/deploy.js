@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const hre = require("hardhat");
 
 /*
@@ -17,13 +19,31 @@ async function main() {
   const contract = await EvidenceRegistry.deploy();
 
   // Wait until deployed
-  await contract.deployed();
+  await contract.waitForDeployment();
+  const contractAddress = await contract.getAddress();
 
   console.log("EvidenceRegistry deployed at:");
-  console.log(contract.address);
+  console.log(contractAddress);
+
+  const networkName = hre.network.name;
+  const outputDir = path.join(__dirname, "..", "deployments");
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  const payload = {
+    network: networkName,
+    contract: "EvidenceRegistry",
+    address: contractAddress,
+    deployedAt: new Date().toISOString(),
+  };
+
+  fs.writeFileSync(
+    path.join(outputDir, `${networkName}.json`),
+    JSON.stringify(payload, null, 2)
+  );
 
   // Save address (optional)
-  console.log("Save this address for frontend/backend use.");
+  console.log(`Saved deployment record to deployments/${networkName}.json`);
+  console.log("Use this address in NEXT_PUBLIC_AVALANCHE_FUJI_CONTRACT_ADDRESS.");
 }
 
 // Run deploy

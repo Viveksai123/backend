@@ -7,3 +7,6 @@ torch
 transformers
 python-dotenv
 web3
+numpy
+Pillow
+opencv-python-headless

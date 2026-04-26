@@ -6,7 +6,7 @@ body {
 }
 
 .container {
-  max-width: 600px;
+  max-width: 1180px;
   margin: 50px auto;
   background: white;
   padding: 25px;
@@ -18,10 +18,11 @@ h1 {
   text-align: center;
 }
 
-input, button {
+input, button, select {
   width: 100%;
   padding: 10px;
   margin-top: 10px;
+  box-sizing: border-box;
 }
 
 button {
@@ -29,10 +30,16 @@ button {
   color: white;
   border: none;
   cursor: pointer;
+  border-radius: 6px;
 }
 
 button:hover {
   background: #1a35cc;
+}
+
+button:disabled {
+  background: #9aa6d1;
+  cursor: not-allowed;
 }
 
 .result {
@@ -40,4 +47,84 @@ button:hover {
   background: #eef;
   padding: 10px;
   border-radius: 5px;
+}
+
+.dashboard {
+  margin-top: 32px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  background: #f9fbff;
+  border: 1px solid #dce4ff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.panel-copy,
+.empty-state,
+.record-meta {
+  color: #4d5b87;
+}
+
+.status-banner,
+.warning-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.status-banner {
+  background: #eaf7ed;
+  color: #1b6b36;
+}
+
+.warning-banner {
+  background: #fff2d8;
+  color: #8a5a00;
+}
+
+.card-list {
+  display: grid;
+  gap: 12px;
+}
+
+.record-card {
+  background: white;
+  border: 1px solid #dfe6fb;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-badge {
+  background: #e2e9ff;
+  color: #2741a6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.secondary-button {
+  width: auto;
+  min-width: 120px;
+  background: #e8edff;
+  color: #233b95;
+}
+
+.secondary-button:hover {
+  background: #d7e0ff;
 }

@@ -1,12 +1,15 @@
-import ipfshttpclient
+import requests
 from app.config import IPFS_URL
 
+# IPFS_URL should be: "http://127.0.0.1:5001"
 
-client = ipfshttpclient.connect(IPFS_URL)
+def upload(path: str) -> str:
+    with open(path, "rb") as f:
+        response = requests.post(
+            f"{IPFS_URL}/api/v0/add",
+            files={"file": f},
+        )
 
-
-def upload(path):
-
-    res = client.add(path)
-
-    return res["Hash"]
+    response.raise_for_status()
+    data = response.json()
+    return data["Hash"]

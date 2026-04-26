@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 from transformers import BertModel
@@ -63,6 +65,9 @@ class LSTMBERT(nn.Module):
         return logits
 
 
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "trained" / "lstm_bert.pt"
+
+
 def load_model(model_path=None, device="cpu"):
     """
     Load trained model
@@ -70,9 +75,11 @@ def load_model(model_path=None, device="cpu"):
 
     model = LSTMBERT()
 
-    if model_path:
+    resolved_path = Path(model_path) if model_path else DEFAULT_MODEL_PATH
+
+    if resolved_path.exists():
         model.load_state_dict(
-            torch.load(model_path, map_location=device)
+            torch.load(resolved_path, map_location=device)
         )
 
     model.to(device)
